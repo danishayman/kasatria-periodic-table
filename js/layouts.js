@@ -60,18 +60,18 @@ export function doubleHelixLayout(count, radius = 900) {
   return targets;
 }
 
-export function gridLayout(count, spacing = { x: 400, y: 400, z: 700 }) {
+/** 5 columns x 4 rows per layer, 10 layers receding away from the camera. */
+export function gridLayout(count, spacing = { x: 400, y: 400, z: 500 }, frontZ = 1000) {
   const targets = [];
   const perLayer = GRID.x * GRID.y;
   const offsetX = ((GRID.x - 1) * spacing.x) / 2;
   const offsetY = ((GRID.y - 1) * spacing.y) / 2;
-  const offsetZ = ((GRID.z - 1) * spacing.z) / 2;
   for (let i = 0; i < count; i++) {
     const x = i % GRID.x;
     const y = Math.floor(i / GRID.x) % GRID.y;
     const z = Math.floor(i / perLayer);
     const o = new THREE.Object3D();
-    o.position.set(x * spacing.x - offsetX, -y * spacing.y + offsetY, z * spacing.z - offsetZ);
+    o.position.set(x * spacing.x - offsetX, -y * spacing.y + offsetY, frontZ - z * spacing.z);
     targets.push(o);
   }
   return targets;
