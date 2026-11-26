@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kasatria People Table</title>
+  <meta name="description" content="A three.js CSS3D visualisation of people data loaded from Google Sheets.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="view-login">
+
+  <!-- Login screen (Image A) -->
+  <main id="login" class="login">
+    <section class="login-card" aria-labelledby="login-title">
+      <h1 id="login-title">Welcome Back</h1>
+      <p class="login-sub">Sign in with your Google account to explore the 3D people table.</p>
+      <div id="google-btn" class="google-btn"></div>
+      <p id="login-error" class="login-error" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <!-- 3D visualisation -->
+  <div id="app" class="app" hidden>
+    <div id="container"></div>
+
+    <header class="topbar">
+      <div class="user" id="user">
+        <img id="user-avatar" class="user-avatar" src="data:," alt="" referrerpolicy="no-referrer" hidden>
+        <span id="user-name" class="user-name"></span>
+        <button id="signout" class="signout" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div id="status" class="status" role="status">Loading data from Google Sheets…</div>
+
+    <footer class="bottombar">
+      <nav id="menu" class="menu" aria-label="Layouts">
+        <button type="button" data-layout="table">Table</button>
+        <button type="button" data-layout="sphere">Sphere</button>
+        <button type="button" data-layout="helix">Helix</button>
+        <button type="button" data-layout="grid">Grid</button>
+      </nav>
+      <div class="legend" aria-label="Net worth colour scale">
+        <span>LOW</span>
+        <div class="legend-bar"></div>
+        <span>HIGH</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
