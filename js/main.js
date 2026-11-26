@@ -90,9 +90,16 @@ function createTile(person) {
 
 /* ---------------- Scene ---------------- */
 
+/** Camera distance that keeps the whole 20-column table in view, even on narrow portrait screens. */
+function fitDistance() {
+  const TABLE_WIDTH = 3000; // 20 columns x 140px + margin
+  const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+  return Math.max(3000, TABLE_WIDTH / 2 / (Math.tan(halfFov) * camera.aspect));
+}
+
 function initScene() {
-  camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 1, 10000);
-  camera.position.z = 3000;
+  camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 1, 20000);
+  camera.position.z = fitDistance();
   scene = new THREE.Scene();
 
   renderer = new CSS3DRenderer();
@@ -101,7 +108,7 @@ function initScene() {
 
   controls = new TrackballControls(camera, renderer.domElement);
   controls.minDistance = 500;
-  controls.maxDistance = 7000;
+  controls.maxDistance = 15000;
   controls.addEventListener('change', render);
 
   window.addEventListener('resize', onResize);
