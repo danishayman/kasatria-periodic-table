@@ -1,4 +1,4 @@
-# Kasatria People Table
+# Interactive Profile Explorer
 
 A 3D visualisation of 200 people, built on the three.js
 [CSS3D periodic table](https://threejs.org/examples/#css3d_periodictable) demo.
