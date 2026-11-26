@@ -6,9 +6,9 @@
 // - SHEET_ID: the ID from the Google Sheet URL (/spreadsheets/d/<SHEET_ID>/edit).
 // - RANGE: A1 range to read; without a sheet name it reads the first tab.
 export const CONFIG = {
-  CLIENT_ID: 'YOUR_CLIENT_ID.apps.googleusercontent.com',
-  API_KEY: 'YOUR_API_KEY',
-  SHEET_ID: 'YOUR_SHEET_ID',
+  CLIENT_ID: '537809091196-v9ltpkbdegu65elvgraiihppn46do2n0.apps.googleusercontent.com',
+  API_KEY: 'AIzaSyAXvMAEBB0zAlnq9_Np5JVBBvTNHEqbi6M',
+  SHEET_ID: '18unwXKixlZ6m5vEUom0l1iTmqG50I_w6N9zahdR2Y-k',
   RANGE: 'A1:F',
 };
 
