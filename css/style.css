@@ -1,0 +1,252 @@
+:root {
+  /* Net worth palette (from the brief): red < $100K, orange $100K–$200K, green >= $200K */
+  --tier-low: 239, 48, 34;     /* #EF3022 */
+  --tier-mid: 253, 202, 53;    /* #FDCA35 */
+  --tier-high: 58, 159, 72;    /* #3A9F48 */
+
+  --login-bg: #ffffff;
+  --login-card-border: #e3e5e8;
+  --login-title: #3c4043;
+  --login-text: #5f6368;
+  --app-bg: #000000;
+  --ui-line: rgba(127, 255, 255, 0.75);
+  --ui-text: rgba(127, 255, 255, 0.9);
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: var(--font);
+}
+
+body.view-login { background: var(--login-bg); color: var(--login-title); }
+body.view-app { background: var(--app-bg); color: #fff; overflow: hidden; }
+
+[hidden] { display: none !important; }
+
+/* ---------------- Login (Image A) ---------------- */
+
+.login {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.login-card {
+  width: min(100%, 420px);
+  padding: 48px 32px 40px;
+  border: 1px solid var(--login-card-border);
+  border-radius: 6px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.05);
+}
+
+.login-card h1 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--login-title);
+}
+
+.login-sub {
+  margin: 0 0 32px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--login-text);
+}
+
+.google-btn {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.login-error {
+  margin: 20px 0 0;
+  font-size: 13px;
+  color: #c5221f;
+}
+
+/* ---------------- App chrome ---------------- */
+
+#container { position: fixed; inset: 0; }
+
+.topbar {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 2;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ui-text);
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--ui-line);
+}
+
+.signout,
+.menu button {
+  font: inherit;
+  color: var(--ui-text);
+  background: transparent;
+  border: 1px solid var(--ui-line);
+  cursor: pointer;
+}
+
+.signout { padding: 4px 10px; font-size: 12px; }
+
+.signout:hover,
+.menu button:hover { background-color: rgba(0, 255, 255, 0.5); color: #fff; }
+
+.menu button.active { background-color: rgba(0, 255, 255, 0.25); color: #fff; }
+
+.signout:focus-visible,
+.menu button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.status {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  max-width: calc(100% - 32px);
+  font-size: 14px;
+  color: var(--ui-text);
+  text-align: center;
+}
+
+.status.is-error { color: rgb(var(--tier-low)); }
+
+.bottombar {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.menu, .legend { pointer-events: auto; }
+
+.menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+
+.menu button {
+  padding: 6px 12px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.legend {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.legend-bar {
+  width: 140px;
+  height: 10px;
+  background: linear-gradient(90deg, rgb(var(--tier-low)), rgb(var(--tier-mid)), rgb(var(--tier-high)));
+}
+
+@media (max-width: 860px) {
+  .bottombar { flex-direction: column; gap: 10px; }
+  .legend { position: static; }
+}
+
+/* ---------------- Tiles (Image B) ---------------- */
+
+.tile {
+  --c: var(--tier-high);
+  width: 120px;
+  height: 160px;
+  padding: 7px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(var(--c), 0.14);
+  border: 1px solid rgba(var(--c), 0.8);
+  box-shadow: 0 0 12px rgba(var(--c), 0.55);
+  cursor: default;
+  user-select: none;
+}
+
+.tile.tier-low { --c: var(--tier-low); }
+.tile.tier-mid { --c: var(--tier-mid); }
+.tile.tier-high { --c: var(--tier-high); }
+
+.tile:hover {
+  background: rgba(var(--c), 0.28);
+  border-color: rgb(var(--c));
+  box-shadow: 0 0 22px rgba(var(--c), 0.9);
+}
+
+.tile-top {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tile-photo {
+  width: 84px;
+  height: 84px;
+  margin: 6px 0 7px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+}
+
+.tile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tile-photo.is-missing {
+  font-size: 26px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.tile-name {
+  width: 100%;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.tile-interest {
+  margin-top: auto;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.75);
+}
